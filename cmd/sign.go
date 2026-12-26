@@ -131,9 +131,10 @@ func loadPrivateKey(path string) (crypto.Signer, error) {
 // otherwise the file is read as a PEM private key.
 //
 // For JKS files created by I2P:
-//   storePassword = keystore container password (default "changeit")
-//   entryPassword = private key entry password (= KSPASS in su3.vars)
-//   alias         = signer e-mail address (= SIGNER in su3.vars)
+//
+//	storePassword = keystore container password (default "changeit")
+//	entryPassword = private key entry password (= KSPASS in su3.vars)
+//	alias         = signer e-mail address (= SIGNER in su3.vars)
 func loadKey(path, storePassword, entryPassword, alias string) (crypto.Signer, error) {
 	if keystoreExts[strings.ToLower(filepath.Ext(path))] {
 		return signer.LoadKeyFromKeystore(path, storePassword, entryPassword, alias)
